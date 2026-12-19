@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMPERIAL SKIN STUDIO — Minecraft Java Skin Hosting</title>
+  <meta name="description" content="Upload Minecraft Skin Java Edition dan dapatkan direct URL yang kompatibel dengan perintah /skin set URL pada server SkinsRestorer. Powered by Imperial Hardcore.">
+  <meta name="theme-color" content="#070709">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Imperial Skin Studio Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.5 7.4 20.9 12 22C16.6 20.9 20 16.5 20 11.5V5.5L12 2Z" fill="#991b1b" stroke="#f87171" stroke-width="1.5"/>
+            <path d="M8 10L10.2 12L12 8.5L13.8 12L16 10L15.2 15H8.8L8 10Z" fill="#fee2e2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">IMPERIAL SKIN STUDIO</div>
+          <div class="brand-sub">Minecraft Java Skin Hosting</div>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#upload" class="nav-link nav-link--accent">Upload</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          IMPERIAL HARDCORE ECOSYSTEM
+        </div>
+        <h1 class="hero-title">IMPERIAL SKIN STUDIO</h1>
+        <p class="hero-tagline">Upload Your Minecraft Skin. Get Your Skin URL. Play Your Style.</p>
+        <p class="hero-desc">
+          Tempat mengunggah Minecraft Skin Java Edition dan mendapatkan URL yang dapat digunakan pada server Minecraft.
+        </p>
+        <div class="hero-actions">
+          <a href="#upload" class="btn btn-primary" id="heroUploadBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            UPLOAD YOUR SKIN
+          </a>
+          <button type="button" class="btn btn-secondary" id="trySampleBtn">
+            Coba Skin Contoh
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPLOAD & PREVIEW STUDIO -->
+    <section class="studio-section" id="upload">
+      <div class="container">
+        <div class="studio-grid">
+          <!-- UPLOAD CARD -->
+          <div class="card card--highlight">
+            <div class="section-label">Step 01</div>
+            <h2 class="card-title">Upload Skin PNG</h2>
+            <p class="card-subtitle">Unggah file skin Minecraft Java Edition langsung dari HP atau PC Anda.</p>
+
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Area unggah file skin PNG">
+              <input type="file" id="skinFileInput" class="file-input" accept="image/png,.png">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="dropzone-title">Drag &amp; drop skin PNG di sini</div>
+              <div class="dropzone-hint">atau tekan tombol di bawah untuk memilih dari penyimpanan</div>
+              <button type="button" class="btn btn-primary btn-sm" id="selectSkinBtn">Select Skin</button>
+
+              <div class="spec-row">
+                <span class="spec-chip">Format: PNG</span>
+                <span class="spec-chip">Dimensi: 64×64 / 64×32</span>
+                <span class="spec-chip">Maks: 512 KB</span>
+              </div>
+            </div>
+
+            <!-- MODEL SELECTOR -->
+            <div class="model-row">
+              <span class="model-label">Model Karakter</span>
+              <div class="segmented" role="group" aria-label="Pilih model lengan skin">
+                <button type="button" class="seg-btn is-active" data-model="classic" id="modelClassicBtn">Classic (4px)</button>
+                <button type="button" class="seg-btn" data-model="slim" id="modelSlimBtn">Slim (3px)</button>
+              </div>
+            </div>
+
+            <!-- ERROR ALERT -->
+            <div class="alert alert--error hidden" id="errorBox" role="alert">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="errorText"></span>
+            </div>
+
+            <!-- LOADING -->
+            <div class="loading-box hidden" id="loadingBox" role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="loadingText">Mengunggah &amp; memverifikasi skin ke server...</span>
+            </div>
+
+            <!-- SUBMIT ACTION -->
+            <div class="upload-actions">
+              <button type="button" class="btn btn-primary btn-full" id="uploadSubmitBtn" disabled>
+                Generate Skin URL
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D PREVIEW CARD -->
+          <div class="card">
+            <div class="section-label">Step 02</div>
+            <h2 class="card-title">3D Skin Preview</h2>
+            <p class="card-subtitle">Putar karakter untuk memeriksa setiap sisi sebelum digunakan di server.</p>
+
+            <div class="preview-stage" id="previewStage" aria-label="Preview 3D karakter Minecraft">
+              <div class="preview-stage-floor" aria-hidden="true"></div>
+              <div class="preview-empty" id="previewEmpty">
+                <div class="preview-empty-title">Belum ada skin dipilih</div>
+                <div class="preview-empty-sub">Pilih file PNG 64×64 atau tekan "Coba Skin Contoh"</div>
+              </div>
+              <span class="preview-hint hidden" id="previewHint">Geser untuk memutar 360°</span>
+            </div>
+
+            <div class="preview-controls">
+              <div class="preview-toggles">
+                <button type="button" class="btn btn-secondary btn-sm" id="toggleRotateBtn" disabled>Auto Rotate: ON</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="toggleLayerBtn" disabled>Outer Layer: ON</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetViewBtn" disabled>Reset</button>
+            </div>
+
+            <div class="file-meta hidden" id="fileMeta">
+              <div class="meta-item">
+                <span class="meta-key">Dimensi</span>
+                <span class="meta-val" id="metaDim">-</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-key">Ukuran</span>
+                <span class="meta-val" id="metaSize">-</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-key">Model</span>
+                <span class="meta-val" id="metaModel">Classic</span>
+              </div>
+            </div>
+
+            <div class="preview-actions hidden" id="previewActions">
+              <button type="button" class="btn btn-secondary btn-sm" id="replaceSkinBtn">Replace Skin</button>
+              <button type="button" class="btn btn-danger btn-sm" id="removeSkinBtn">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULT CARD -->
+        <div class="card card--highlight result-card hidden" id="resultCard" aria-live="polite">
+          <div class="result-header">
+            <div class="result-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="result-title">YOUR SKIN URL IS READY!</h2>
+              <p class="result-sub">Direct PNG URL publik telah disimpan dan siap digunakan oleh SkinsRestorer.</p>
+            </div>
+          </div>
+
+          <div class="copy-group">
+            <div class="copy-group-head">
+              <label for="resultUrlInput" class="copy-label">Direct Image URL (.png)</label>
+            </div>
+            <div class="copy-field">
+              <input type="text" id="resultUrlInput" class="code-input" readonly>
+              <button type="button" class="btn btn-primary" id="copyUrlBtn">COPY URL</button>
+            </div>
+          </div>
+
+          <div class="copy-group">
+            <div class="copy-group-head">
+              <label for="resultCmdInput" class="copy-label">Perintah Minecraft (SkinsRestorer)</label>
+              <div class="cmd-tabs" role="tablist" aria-label="Format perintah SkinsRestorer">
+                <button type="button" class="cmd-tab is-active" data-cmd-mode="set" id="cmdTabSet">/skin set</button>
+                <button type="button" class="cmd-tab" data-cmd-mode="url" id="cmdTabUrl">/skin url (Resmi)</button>
+              </div>
+            </div>
+            <div class="copy-field">
+              <input type="text" id="resultCmdInput" class="code-input" readonly>
+              <button type="button" class="btn btn-secondary" id="copyCmdBtn">COPY COMMAND</button>
+            </div>
+            <p class="result-note" id="cmdNote">
+              Tempel perintah ini di chat dalam game Minecraft Java Edition. Jika server memakai SkinsRestorer 15.x dan menolak <code>/skin set</code>, gunakan tab <strong>/skin url (Resmi)</strong>.
+            </p>
+          </div>
+
+          <div class="result-footer-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="openImageBtn">OPEN IMAGE</a>
+            <button type="button" class="btn btn-primary" id="uploadAnotherBtn">UPLOAD ANOTHER SKIN</button>
+          </div>
+        </div>
+
+        <!-- COMPACT INFO STRIP -->
+        <div class="info-strip">
+          <div class="info-item">
+            <div class="info-item-title">Direct HTTPS PNG</div>
+            <div class="info-item-desc">URL langsung mengarah ke file PNG publik tanpa login dan tanpa halaman preview.</div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-title">Validasi Binary PNG</div>
+            <div class="info-item-desc">Memeriksa signature file asli dan dimensi standar 64×64 atau 64×32 di sisi server.</div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-title">Siap SkinsRestorer</div>
+            <div class="info-item-desc">Salin perintah <code>/skin set URL</code> atau <code>/skin url</code> sesuai konfigurasi server.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">IMPERIAL SKIN STUDIO</div>
+      <div class="footer-powered">Powered by Imperial Hardcore</div>
+      <div class="footer-note">Made for Minecraft Java Edition Players.</div>
+    </div>
+  </footer>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/skin-viewer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

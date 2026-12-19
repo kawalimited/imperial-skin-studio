@@ -1,0 +1,13 @@
+{
+  "name": "imperial-skin-studio",
+  "version": "1.0.0",
+  "description": "Minecraft Java Edition Skin Hosting compatible with SkinsRestorer (/skin set URL) — Powered by Imperial Hardcore.",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "npx vercel dev",
+    "start": "npx vercel dev"
+  }
+}
